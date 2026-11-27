@@ -24,7 +24,9 @@ export default async function SearchPage({
     return <p className="text-muted">Search failed: {error.message}</p>;
   }
 
-  if (data.length === 0) {
+  const results: Summary[] = data ?? [];
+
+  if (results.length === 0) {
     // No match: queue the term so the next daily batch can generate it.
     // TODO: live generation with daily caps (see README roadmap).
     await supabase.rpc("request_topic", { p_term: query });
@@ -40,7 +42,7 @@ export default async function SearchPage({
     <div>
       <h1 className="font-serif text-2xl font-bold">Results for &ldquo;{query}&rdquo;</h1>
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        {data.map((s) => (
+        {results.map((s) => (
           <SummaryCard key={s.id} summary={s} />
         ))}
       </div>

@@ -18,16 +18,18 @@ export default async function Home() {
     return <p className="text-muted">Could not load the feed: {error.message}</p>;
   }
 
+  const summaries: Summary[] = data ?? [];
+
   return (
     <div>
       <h1 className="font-serif text-3xl font-bold">Learn something new in 2 minutes</h1>
       <p className="mt-2 text-muted">Short summaries from open sources, with the sources shown.</p>
 
-      {data.length === 0 ? (
+      {summaries.length === 0 ? (
         <p className="mt-10 text-muted">No summaries yet. Run the batch job or add rows to the summaries table.</p>
       ) : (
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          {data.map((s) => (
+          {summaries.map((s) => (
             <SummaryCard key={s.id} summary={s} />
           ))}
         </div>
