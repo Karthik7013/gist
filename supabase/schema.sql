@@ -1,6 +1,7 @@
 -- Gist: Supabase schema (v1)
 -- Run in Supabase: SQL Editor > New query > paste > Run.
 -- Safe to run on an empty project. Review before running on one with data.
+-- This file matches the live "gist" project, including the security hardening in section 6.
 
 -- =========================================================
 -- 1. Reference tables
@@ -162,13 +163,13 @@ after insert on public.reports
 for each row execute function public.auto_unpublish_reported();
 
 -- =========================================================
--- 6. Functions
+-- 6. Functions (with security hardening)
 -- =========================================================
 
 -- Full-text search over published summaries (runs with the caller's permissions)
 create or replace function public.search_summaries(q text, lim int default 20)
 returns setof public.summaries
-language sql stable as $$
+language sql stable set search_path = public as $$
   select s.*
   from public.summaries s
   where s.status = 'published'
@@ -200,8 +201,13 @@ begin
   return total;
 end $$;
 
--- Only the server (service role) may touch these two
+-- Function permissions:
+--  * increment_usage is server-only (service role)
+--  * trigger functions must not be callable through the API
+--  * request_topic is intentionally public so guests can queue unanswered searches
 revoke execute on function public.increment_usage(text, text) from public, anon, authenticated;
+revoke execute on function public.auto_unpublish_reported()   from public, anon, authenticated;
+revoke execute on function public.sync_like_count()           from public, anon, authenticated;
 grant  execute on function public.request_topic(text) to anon, authenticated;
 
 -- =========================================================
