@@ -1,0 +1,76 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { supabase } from "@/lib/supabase";
+import type { SummaryFull } from "@/lib/types";
+import CreditBox from "@/components/CreditBox";
+
+export const revalidate = 3600;
+
+async function getSummary(slug: string) {
+  const { data } = await supabase
+    .from("summaries")
+    .select("*, category:categories(name, slug)")
+    .eq("slug", slug)
+    .eq("status", "published")
+    .maybeSingle<SummaryFull>();
+  return data;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const s = await getSummary(slug);
+  if (!s) return {};
+  return { title: s.title, description: s.hook };
+}
+
+export default async function SummaryPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const s = await getSummary(slug);
+  if (!s) notFound();
+
+  const paragraphs = s.body.split(/\n\s*\n/).filter(Boolean);
+
+  return (
+    <article>
+      {s.category && <p className="text-sm font-medium text-accent">{s.category.name}</p>}
+      <h1 className="mt-1 font-serif text-4xl font-bold leading-tight">{s.title}</h1>
+      <p className="mt-3 text-lg text-muted">{s.hook}</p>
+
+      {s.image_url && (
+        <figure className="mt-6">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={s.image_url} alt={s.title} className="w-full rounded-lg" />
+          {s.image_credit && <figcaption className="mt-1 text-xs text-muted">{s.image_credit}</figcaption>}
+        </figure>
+      )}
+
+      <div className="mt-6 space-y-4 font-serif text-lg leading-8">
+        {paragraphs.map((p, i) => (
+          <p key={i}>{p}</p>
+        ))}
+      </div>
+
+      {s.key_points.length > 0 && (
+        <section className="mt-8">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">Key points</h2>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            {s.key_points.map((k, i) => (
+              <li key={i}>{k}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <CreditBox
+        sourceTitle={s.source_title}
+        sourceUrl={s.source_url}
+        license={s.license}
+        author={s.author}
+      />
+    </article>
+  );
+}
