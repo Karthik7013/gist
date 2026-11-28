@@ -16,15 +16,15 @@ export default async function SearchPage({
     return <p className="text-muted">Type a topic in the search box.</p>;
   }
 
-  const { data, error } = await supabase
-    .rpc("search_summaries", { q: query, lim: 20 })
-    .returns<Summary[]>();
+  // search_summaries returns full summary rows; we only use the fields in the Summary type.
+  // Category is not joined here, so cards from search show no category tag for now.
+  const { data, error } = await supabase.rpc("search_summaries", { q: query, lim: 20 });
 
   if (error) {
     return <p className="text-muted">Search failed: {error.message}</p>;
   }
 
-  const results: Summary[] = data ?? [];
+  const results = (data ?? []) as Summary[];
 
   if (results.length === 0) {
     // No match: queue the term so the next daily batch can generate it.
