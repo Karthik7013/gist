@@ -10,3 +10,4 @@ next-env.d.ts
 results.md
 results.json
 .DS_Store
+.kilo/
