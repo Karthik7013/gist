@@ -1,6 +1,7 @@
 import { supabase } from "@/lib/supabase";
 import type { Summary } from "@/lib/types";
 import SummaryCard from "@/components/SummaryCard";
+import { Card, CardContent } from "@/components/ui/card";
 
 export const metadata = { title: "Search" };
 
@@ -13,7 +14,7 @@ export default async function SearchPage({
   const query = (q ?? "").trim();
 
   if (!query) {
-    return <p className="text-muted">Type a topic in the search box.</p>;
+    return <p className="text-muted-foreground">Type a topic in the search box.</p>;
   }
 
   // search_summaries returns full summary rows; we only use the fields in the Summary type.
@@ -21,7 +22,7 @@ export default async function SearchPage({
   const { data, error } = await supabase.rpc("search_summaries", { q: query, lim: 20 });
 
   if (error) {
-    return <p className="text-muted">Search failed: {error.message}</p>;
+    return <p className="text-muted-foreground">Search failed: {error.message}</p>;
   }
 
   const results = (data ?? []) as Summary[];
@@ -33,7 +34,11 @@ export default async function SearchPage({
     return (
       <div>
         <h1 className="font-serif text-2xl font-bold">No summary for &ldquo;{query}&rdquo; yet</h1>
-        <p className="mt-2 text-muted">This topic is queued. Check back soon.</p>
+        <Card className="mt-6 py-6">
+          <CardContent className="text-muted-foreground">
+            This topic is queued. Check back soon.
+          </CardContent>
+        </Card>
       </div>
     );
   }

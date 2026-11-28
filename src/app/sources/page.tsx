@@ -20,7 +20,7 @@ export default function SourcesPage() {
           <strong>NASA:</strong> mostly public domain. Individual items may carry third-party credits.
         </li>
       </ul>
-      <p className="text-muted">Found a credit problem or want something removed? Contact: TODO add email.</p>
+      <p className="text-muted-foreground">Found a credit problem or want something removed? Contact: TODO add email.</p>
     </div>
   );
 }
