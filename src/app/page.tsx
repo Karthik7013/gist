@@ -4,6 +4,7 @@ import SummaryCard from "@/components/SummaryCard";
 import { Card, CardContent } from "@/components/ui/card";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { BookOpen, RefreshCw } from "lucide-react";
 
 // Rebuild the feed at most every 5 minutes
 export const revalidate = 300;
@@ -42,9 +43,21 @@ export default async function Home({
       <p className="mt-2 text-muted-foreground">Short summaries from open sources, with the sources shown.</p>
 
       {summaries.length === 0 ? (
-        <Card className="mt-8 py-8">
-          <CardContent className="text-center text-muted-foreground">
-            No summaries yet. Run the batch job or add rows to the summaries table.
+        <Card className="mt-8 py-12">
+          <CardContent className="text-center space-y-4">
+            <BookOpen className="mx-auto h-12 w-12 text-muted-foreground" />
+            <div>
+              <h3 className="text-lg font-medium">No summaries yet</h3>
+              <p className="text-muted-foreground mt-1">
+                Run the batch job to generate summaries from requested topics.
+              </p>
+            </div>
+            <Link href="/admin/drafts" className="inline-flex items-center gap-2">
+              <Button variant="outline">
+                <RefreshCw className="mr-2 h-4 w-4" />
+                View Admin Drafts
+              </Button>
+            </Link>
           </CardContent>
         </Card>
       ) : (
