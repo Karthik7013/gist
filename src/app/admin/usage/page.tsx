@@ -2,6 +2,7 @@ import { supabaseAdmin } from "@/lib/supabase-admin";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@/components/ui/table";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { AdminHeader } from "@/components/admin-header";
 import { format } from "date-fns";
 
 export default async function AdminUsagePage() {
@@ -13,10 +14,10 @@ export default async function AdminUsagePage() {
 
   return (
     <div className="space-y-6 max-w-4xl">
-      <div>
-        <h1 className="font-serif text-3xl font-bold">Usage Monitoring</h1>
-        <p className="text-muted-foreground">API call tracking and daily limits</p>
-      </div>
+      <AdminHeader
+        title="Usage Monitoring"
+        description="API call tracking and daily limits"
+      />
 
       <Tabs defaultValue="today" className="w-full">
         <TabsList>

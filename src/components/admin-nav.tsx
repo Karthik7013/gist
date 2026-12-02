@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, BarChart3, Settings, LayoutDashboard, LogOut } from "lucide-react";
+import { BookOpen, BarChart3, Settings, LayoutDashboard, User } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
   SidebarHeader,
   SidebarMenu,
@@ -24,11 +25,6 @@ const items = [
 
 export default function AdminNav() {
   const pathname = usePathname();
-
-  const handleLogout = async () => {
-    await fetch("/api/auth/logout", { method: "POST" });
-    window.location.href = "/login";
-  };
 
   return (
     <Sidebar collapsible="icon">
@@ -65,16 +61,19 @@ export default function AdminNav() {
 
         <SidebarSeparator className="mt-2" />
 
-        <SidebarGroup>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton onClick={handleLogout}>
-                <LogOut className="mr-2 h-4 w-4" />
-                Sign out
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarGroup>
+        <SidebarFooter className="mt-auto pt-4 border-t border-sidebar-border">
+          <div className="flex items-center gap-3 px-2">
+            <div className="flex-shrink-0 h-8 w-8 rounded-full bg-secondary flex items-center justify-center">
+              <User className="h-5 w-5 text-secondary-foreground" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-xs font-medium text-sidebar-foreground truncate">Admin</p>
+            </div>
+          </div>
+          <p className="text-[10px] text-sidebar-foreground/60 px-2">
+            Admin panel
+          </p>
+        </SidebarFooter>
       </SidebarContent>
     </Sidebar>
   );

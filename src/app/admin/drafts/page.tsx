@@ -10,6 +10,7 @@ import { Search, Eye, CheckCircle, XCircle, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { StatusFilter } from "@/components/ui/status-filter";
 import { ToastTrigger } from "@/components/ui/toast-trigger";
+import { AdminHeader } from "@/components/admin-header";
 import { formatDistanceToNow } from "date-fns";
 
 const PAGE_SIZE = 20;
@@ -71,15 +72,13 @@ export default async function AdminDraftsPage({
 
   return (
     <div className="space-y-6">
+      <AdminHeader
+        title="Drafts Review"
+        description="Review and publish AI-generated summaries"
+      />
       <ToastTrigger />
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div>
-          <h1 className="font-serif text-3xl font-bold">Drafts Review</h1>
-          <p className="text-muted-foreground">Review and publish AI-generated summaries</p>
-        </div>
-        <div className="flex gap-2 w-full lg:w-auto">
-          <StatusFilter status={status} />
-        </div>
+      <div className="flex gap-2">
+        <StatusFilter status={status} />
       </div>
 
       {drafts.length === 0 ? (

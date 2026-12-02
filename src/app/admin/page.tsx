@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { TrendingUp, FileText, Users, Clock, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AdminHeader } from "@/components/admin-header";
 
 export default async function AdminDashboard() {
   const [statusCounts, recentDrafts] = await Promise.all([
@@ -12,14 +13,11 @@ export default async function AdminDashboard() {
   ]);
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="font-serif text-3xl font-bold">Admin Dashboard</h1>
-        <p className="text-muted-foreground">
-          Overview of content pipeline and system health
-        </p>
-      </div>
-
+    <div className="space-y-6">
+      <AdminHeader
+        title="Admin Dashboard"
+        description="Overview of content pipeline and system health"
+      />
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <StatCard
           title="Drafts Pending"

@@ -4,16 +4,15 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
+import { AdminHeader } from "@/components/admin-header";
 
 export default function AdminSettingsPage() {
   return (
     <div className="space-y-6 max-w-2xl">
-      <div>
-        <h1 className="font-serif text-3xl font-bold">Settings</h1>
-        <p className="text-muted-foreground">
-          Configure admin preferences and site settings
-        </p>
-      </div>
+      <AdminHeader
+        title="Settings"
+        description="Configure admin preferences and site settings"
+      />
 
       <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm text-blue-800">
         <p className="font-medium">Configuration via environment variables</p>

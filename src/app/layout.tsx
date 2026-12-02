@@ -35,26 +35,19 @@ export default async function RootLayout({
         <TooltipProvider>
           <header className="border-b">
             <div className="mx-auto max-w-3xl px-4 py-3">
-              <div className="flex flex-col lg:flex-row lg:items-center gap-3">
-                <div className="flex items-center gap-3 flex-shrink-0">
-                  <Link href="/" className="font-serif text-2xl font-bold text-primary">
-                    Gist
-                  </Link>
-                </div>
-                <div className="flex-1 min-w-0">
-                  <form
-                    action="/search"
-                    className="flex w-full max-w-xs lg:max-w-none"
-                  >
-                    <Input
-                      name="q"
-                      type="search"
-                      placeholder="Search any topic"
-                      aria-label="Search"
-                      className="w-full"
-                    />
-                  </form>
-                </div>
+              <div className="flex items-center gap-3">
+                <Link href="/" className="flex-shrink-0 font-serif text-2xl font-bold text-primary">
+                  Gist
+                </Link>
+                <form action="/search" className="flex-1 min-w-0">
+                  <Input
+                    name="q"
+                    type="search"
+                    placeholder="Search any topic"
+                    aria-label="Search"
+                    className="w-full"
+                  />
+                </form>
                 <div className="flex items-center gap-2 flex-shrink-0">
                   {user ? (
                     <AccountMenu
