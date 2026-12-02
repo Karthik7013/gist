@@ -20,7 +20,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const items = [
@@ -73,29 +72,6 @@ export default function AdminNav() {
 
         <SidebarSeparator className="mt-2" />
 
-        <SidebarGroup>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="sm" className="w-full justify-between">
-                    <span className="flex items-center gap-2">
-                      <LogOut className="h-4 w-4" />
-                      Sign out
-                    </span>
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                  <DropdownMenuItem onClick={handleLogout}>
-                    <LogOut className="mr-2 h-4 w-4" />
-                    Sign out
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarGroup>
-
         <SidebarFooter className="mt-auto pt-4 border-t border-sidebar-border">
           <div className="flex items-center gap-3 px-2">
             <div className="flex-shrink-0 h-8 w-8 rounded-full bg-secondary flex items-center justify-center">
@@ -105,6 +81,22 @@ export default function AdminNav() {
               <p className="text-xs font-medium text-sidebar-foreground truncate">Admin</p>
             </div>
           </div>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                className="w-full flex items-center gap-2 px-3 py-2 text-xs rounded-md text-sidebar-foreground hover:bg-sidebar-accent transition-colors border border-transparent"
+              >
+                <LogOut className="h-4 w-4" />
+                Sign out
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={handleLogout}>
+                <LogOut className="mr-2 h-4 w-4" />
+                Sign out
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
           <p className="text-[10px] text-sidebar-foreground/60 px-2">
             Admin panel
           </p>
