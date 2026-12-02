@@ -35,9 +35,9 @@ interface DraftSummary {
 export default async function AdminDraftsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string; q?: string; status?: string }>;
+  searchParams: Promise<{ page?: string; q?: string; status?: string; ok?: string }>;
 }) {
-  const { page, q, status } = await searchParams;
+  const { page, q, status, ok } = await searchParams;
   const pageNum = Math.max(1, parseInt(page ?? "1", 10));
   const from = (pageNum - 1) * PAGE_SIZE;
   const to = from + PAGE_SIZE - 1;
@@ -71,6 +71,17 @@ export default async function AdminDraftsPage({
 
   return (
     <div className="space-y-6">
+      {ok && (
+        <div
+          className="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-md flex items-center gap-2"
+        >
+          <CheckCircle className="h-5 w-5" />
+          <p className="text-sm font-medium">
+            Summary {ok === "published" ? "published" : ok === "rejected" ? "rejected" : "unpublished"}
+            successfully.
+          </p>
+        </div>
+      )}
       <div className="flex items-center justify-between">
         <div>
           <h1 className="font-serif text-3xl font-bold">Drafts Review</h1>

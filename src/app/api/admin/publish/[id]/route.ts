@@ -21,5 +21,7 @@ export async function POST(
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
-  return NextResponse.redirect(new URL("/admin/drafts", request.url));
+  return NextResponse.redirect(
+    new URL("/admin/drafts?ok=published", request.url)
+  );
 }
