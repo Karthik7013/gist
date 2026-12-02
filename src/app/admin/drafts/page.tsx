@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge as BadgeComponent } from "@/components/ui/badge";
 import { Search, Eye, CheckCircle, XCircle, Loader2 } from "lucide-react";
 import Link from "next/link";
+import { StatusFilter } from "@/components/ui/status-filter";
 import { formatDistanceToNow } from "date-fns";
 
 const PAGE_SIZE = 20;
@@ -76,21 +77,7 @@ export default async function AdminDraftsPage({
           <p className="text-muted-foreground">Review and publish AI-generated summaries</p>
         </div>
         <div className="flex gap-2">
-          <select
-            defaultValue={status ?? "all"}
-            onChange={(e) => {
-              const params = new URLSearchParams(window.location.search);
-              params.set("status", e.target.value);
-              params.delete("page");
-              window.location.search = params.toString();
-            }}
-            className="border rounded-md px-3 py-2 text-sm"
-          >
-            <option value="all">All Statuses</option>
-            <option value="draft">Draft</option>
-            <option value="rejected">Rejected</option>
-            <option value="unpublished">Unpublished</option>
-          </select>
+          <StatusFilter status={status} />
         </div>
       </div>
 
