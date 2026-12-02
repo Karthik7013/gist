@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "sonner";
+import { getUser } from "@/lib/auth";
+import { AccountMenu } from "@/components/account-menu";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -16,7 +18,13 @@ export const metadata: Metadata = {
   description: "Learn something new in 2 minutes. Short, source-grounded summaries.",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const user = await getUser();
+
   return (
     <html lang="en" className={`${inter.variable} ${serif.variable}`}>
       <body className="min-h-screen antialiased">
@@ -32,6 +40,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <Search />
                 </Button>
               </form>
+              {user ? (
+                <AccountMenu
+                  user={{ email: user.email, name: user.user_metadata?.full_name }}
+                  isAdmin={user.app_metadata?.role === "admin"}
+                />
+              ) : (
+                <Link href="/login" className="text-sm text-muted-foreground hover:underline ml-4">
+                  Sign in
+                </Link>
+              )}
             </div>
           </header>
           <main className="mx-auto max-w-3xl px-4 py-6">{children}</main>
