@@ -88,9 +88,7 @@ export default async function AdminDashboard() {
             </CardDescription>
           </CardHeader>
           <CardFooter className="pt-6">
-            <Button size="sm" onClick={() => {}}>
-              Run batch
-            </Button>
+            <Button size="sm" disabled>Run batch</Button>
           </CardFooter>
         </Card>
       </div>
