@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Search } from "lucide-react";
 import { Inter, Source_Serif_4 } from "next/font/google";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -39,11 +38,8 @@ export default async function RootLayout({
               <Link href="/" className="font-serif text-2xl font-bold text-primary">
                 Gist
               </Link>
-              <form action="/search" className="ml-auto flex w-full max-w-xs gap-2">
+              <form action="/search" className="ml-auto flex w-full max-w-xs">
                 <Input name="q" type="search" placeholder="Search any topic" aria-label="Search" />
-                <Button type="submit" size="icon" variant="outline" aria-label="Search">
-                  <Search />
-                </Button>
               </form>
               {user ? (
                 <AccountMenu
