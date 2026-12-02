@@ -43,7 +43,7 @@ export default async function Home({
       <p className="mt-2 text-muted-foreground">Short summaries from open sources, with the sources shown.</p>
 
       {summaries.length === 0 ? (
-        <Card className="mt-8 py-12">
+        <Card className="mt-8 py-8 sm:py-12">
           <CardContent className="text-center space-y-4">
             <BookOpen className="mx-auto h-12 w-12 text-muted-foreground" />
             <div>

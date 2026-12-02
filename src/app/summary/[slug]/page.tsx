@@ -36,10 +36,10 @@ export default async function SummaryPage({ params }: { params: Promise<{ slug: 
   const paragraphs = s.body.split(/\n\s*\n/).filter(Boolean);
 
   return (
-    <article>
+    <article className="max-w-2xl mx-auto px-4">
       {s.category && <Badge variant="secondary">{s.category.name}</Badge>}
-      <h1 className="mt-3 font-serif text-4xl font-bold leading-tight">{s.title}</h1>
-      <p className="mt-3 text-lg text-muted-foreground">{s.hook}</p>
+      <h1 className="mt-3 font-serif text-3xl sm:text-4xl font-bold leading-tight">{s.title}</h1>
+      <p className="mt-3 text-lg sm:text-xl text-muted-foreground">{s.hook}</p>
 
       {s.image_url && (
         <figure className="mt-6">
