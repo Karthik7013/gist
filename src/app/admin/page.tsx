@@ -1,8 +1,8 @@
 import { supabaseAdmin } from "@/lib/supabase-admin";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
-import { TrendingUp, FileText, Users, Clock, Play, RefreshCw } from "lucide-react";
+import { TrendingUp, FileText, Users, Clock, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default async function AdminDashboard() {
@@ -12,7 +12,7 @@ export default async function AdminDashboard() {
   ]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div>
         <h1 className="font-serif text-3xl font-bold">Admin Dashboard</h1>
         <p className="text-muted-foreground">
@@ -52,30 +52,47 @@ export default async function AdminDashboard() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <QuickActionCard
-          title="Review Drafts"
-          description="Pending summaries awaiting your approval"
-          href="/admin/drafts?status=draft"
-          icon={<FileText className="h-5 w-5" />}
-          count={statusCounts.draft}
-        />
-        <QuickActionCard
-          title="View Usage"
-          description="API call tracking and daily limits"
-          href="/admin/usage"
-          icon={<BarChart3 className="h-5 w-5" />}
-        />
-        <QuickActionCard
-          title="Batch Pipeline"
-          description={
-            <>
-              Run <code>node scripts/batch.mjs</code> to generate drafts from
-              requested topics.
-            </>
-          }
-          href="/admin/settings"
-          icon={<Play className="h-5 w-5" />}
-        />
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Review Drafts</CardTitle>
+            <CardDescription>
+              Pending summaries awaiting your approval
+            </CardDescription>
+          </CardHeader>
+          <CardFooter className="pt-6">
+            <Link href="/admin/drafts?status=draft">
+              <Button size="sm">View drafts</Button>
+            </Link>
+          </CardFooter>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Usage Monitoring</CardTitle>
+            <CardDescription>
+              API call tracking and daily limits
+            </CardDescription>
+          </CardHeader>
+          <CardFooter className="pt-6">
+            <Link href="/admin/usage">
+              <Button size="sm">View usage</Button>
+            </Link>
+          </CardFooter>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Batch Pipeline</CardTitle>
+            <CardDescription>
+              Generate drafts from requested topics
+            </CardDescription>
+          </CardHeader>
+          <CardFooter className="pt-6">
+            <Button size="sm" onClick={() => {}}>
+              Run batch
+            </Button>
+          </CardFooter>
+        </Card>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
@@ -88,9 +105,12 @@ export default async function AdminDashboard() {
           </CardHeader>
           <CardContent>
             {recentDrafts.length === 0 ? (
-              <p className="text-muted-foreground text-center py-4">
-                No drafts yet. Run the batch job to generate summaries.
-              </p>
+              <div className="flex flex-col items-center justify-center py-8 text-center">
+                <FileText className="mx-auto h-8 w-8 text-muted-foreground mb-2" />
+                <p className="text-sm text-muted-foreground">
+                  No drafts yet. Run the batch job to generate summaries.
+                </p>
+              </div>
             ) : (
               <div className="space-y-3">
                 {recentDrafts.map((draft) => (
@@ -116,10 +136,10 @@ export default async function AdminDashboard() {
         </Card>
 
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between">
+          <CardHeader>
             <CardTitle>Pipeline Commands</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-3">
+          <CardContent className="space-y-4">
             <div className="space-y-2">
               <p className="text-sm font-medium">Generate drafts</p>
               <p className="text-xs text-muted-foreground">
@@ -130,7 +150,7 @@ export default async function AdminDashboard() {
             <div className="bg-muted p-3 rounded-md text-xs font-mono overflow-x-auto">
               node scripts/batch.mjs
             </div>
-            <div className="space-y-2 mt-2">
+            <div className="space-y-2">
               <p className="text-sm font-medium">Content quality test</p>
               <p className="text-xs text-muted-foreground">
                 Test Gemini summaries on default topics before running the
@@ -204,42 +224,6 @@ function StatCard({
         <Link href={href} className="block">
           <div className="text-3xl font-bold">{value}</div>
           <p className="text-xs text-muted-foreground">{description}</p>
-        </Link>
-      </CardContent>
-    </Card>
-  );
-}
-
-function QuickActionCard({
-  title,
-  description,
-  href,
-  icon,
-  count,
-}: {
-  title: string;
-  description: React.ReactNode | string;
-  href: string;
-  icon: React.ReactNode;
-  count?: number;
-}) {
-  return (
-    <Card>
-      <CardContent className="flex items-start gap-3 p-5">
-        <div className="flex-shrink-0 p-2 rounded-lg bg-accent text-accent-foreground">
-          {icon}
-        </div>
-        <div className="flex-1">
-          <CardTitle className="text-base">{title}</CardTitle>
-          <p className="text-sm text-muted-foreground">{description}</p>
-          {count !== undefined && (
-            <p className="mt-1 text-xs font-medium text-muted-foreground">
-              {count} item{count !== 1 ? "s" : ""}
-            </p>
-          )}
-        </div>
-        <Link href={href} className="ml-2 flex-shrink-0">
-          <RefreshCw className="h-4 w-4 text-muted-foreground hover:text-primary transition-colors" />
         </Link>
       </CardContent>
     </Card>

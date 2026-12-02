@@ -16,7 +16,7 @@ export default function AdminSettingsPage() {
         </p>
       </div>
 
-      <Alert variant="info" className="mb-4">
+      <Alert variant="info">
         <AlertDescription>
           Most settings are configured via environment variables in
           <code className="font-mono text-xs">.env.local</code> (Supabase keys,
@@ -25,6 +25,8 @@ export default function AdminSettingsPage() {
           and restart the dev server to apply new values.
         </AlertDescription>
       </Alert>
+
+      <Separator />
 
       <Tabs defaultValue="general" className="w-full">
         <TabsList>
@@ -52,9 +54,7 @@ export default function AdminSettingsPage() {
                   disabled
                 />
               </div>
-              <Button disabled>
-                Save Changes
-              </Button>
+              <Button disabled>Save Changes</Button>
             </CardContent>
           </Card>
         </TabsContent>
@@ -77,9 +77,7 @@ export default function AdminSettingsPage() {
                 <Label htmlFor="delay-ms">Delay Between Calls (ms)</Label>
                 <Input id="delay-ms" type="number" defaultValue="6000" disabled />
               </div>
-              <Button disabled>
-                Save Configuration
-              </Button>
+              <Button disabled>Save Configuration</Button>
             </CardContent>
           </Card>
         </TabsContent>
@@ -105,9 +103,7 @@ export default function AdminSettingsPage() {
                 <Label htmlFor="max-word-count">Maximum Summary Words</Label>
                 <Input id="max-word-count" type="number" defaultValue="450" disabled />
               </div>
-              <Button disabled>
-                Save Settings
-              </Button>
+              <Button disabled>Save Settings</Button>
             </CardContent>
           </Card>
         </TabsContent>

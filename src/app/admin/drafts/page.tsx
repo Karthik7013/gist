@@ -6,10 +6,10 @@ import { Badge } from "@/components/ui/badge";
 import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog";
 import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge as BadgeComponent } from "@/components/ui/badge";
 import { Search, Eye, CheckCircle, XCircle, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { StatusFilter } from "@/components/ui/status-filter";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { formatDistanceToNow } from "date-fns";
 
 const PAGE_SIZE = 20;
@@ -72,15 +72,11 @@ export default async function AdminDraftsPage({
   return (
     <div className="space-y-6">
       {ok && (
-        <div
-          className="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-md flex items-center gap-2"
-        >
-          <CheckCircle className="h-5 w-5" />
-          <p className="text-sm font-medium">
-            Summary {ok === "published" ? "published" : ok === "rejected" ? "rejected" : "unpublished"}
-            successfully.
-          </p>
-        </div>
+        <Alert variant="success">
+          <AlertDescription>
+            Summary {ok === "published" ? "published" : ok === "rejected" ? "rejected" : "unpublished"} successfully.
+          </AlertDescription>
+        </Alert>
       )}
       <div className="flex items-center justify-between">
         <div>
