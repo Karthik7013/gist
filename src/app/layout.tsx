@@ -23,7 +23,12 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const user = await getUser();
+  let user;
+  try {
+    user = await getUser();
+  } catch {
+    user = undefined;
+  }
 
   return (
     <html lang="en" className={`${inter.variable} ${serif.variable}`}>
