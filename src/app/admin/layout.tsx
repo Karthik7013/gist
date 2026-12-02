@@ -8,7 +8,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <SidebarProvider>
       <AdminNav />
-      <main className="flex-1 p-6">{children}</main>
+      <main className="flex-1 min-w-0 p-6">{children}</main>
     </SidebarProvider>
   );
 }
