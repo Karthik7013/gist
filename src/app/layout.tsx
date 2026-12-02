@@ -34,23 +34,46 @@ export default async function RootLayout({
       <body className="min-h-screen antialiased">
         <TooltipProvider>
           <header className="border-b">
-            <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-3">
-              <Link href="/" className="font-serif text-2xl font-bold text-primary">
-                Gist
-              </Link>
-              <form action="/search" className="ml-auto flex w-full max-w-xs">
-                <Input name="q" type="search" placeholder="Search any topic" aria-label="Search" />
-              </form>
-              {user ? (
-                <AccountMenu
-                  user={{ email: user.email, name: user.user_metadata?.full_name }}
-                  isAdmin={user.app_metadata?.role === "admin"}
-                />
-              ) : (
-                <Link href="/login" className="text-sm text-muted-foreground hover:underline ml-4">
-                  Sign in
-                </Link>
-              )}
+            <div className="mx-auto max-w-3xl px-4 py-3">
+              <div className="flex flex-col lg:flex-row lg:items-center gap-3">
+                <div className="flex items-center gap-3 flex-shrink-0">
+                  <Link href="/" className="font-serif text-2xl font-bold text-primary">
+                    Gist
+                  </Link>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <form
+                    action="/search"
+                    className="flex w-full max-w-xs lg:max-w-none"
+                  >
+                    <Input
+                      name="q"
+                      type="search"
+                      placeholder="Search any topic"
+                      aria-label="Search"
+                      className="w-full"
+                    />
+                  </form>
+                </div>
+                <div className="flex items-center gap-2 flex-shrink-0">
+                  {user ? (
+                    <AccountMenu
+                      user={{
+                        email: user.email,
+                        name: user.user_metadata?.full_name,
+                      }}
+                      isAdmin={user.app_metadata?.role === "admin"}
+                    />
+                  ) : (
+                    <Link
+                      href="/login"
+                      className="text-sm text-muted-foreground hover:underline"
+                    >
+                      Sign in
+                    </Link>
+                  )}
+                </div>
+              </div>
             </div>
           </header>
           <main className="mx-auto max-w-3xl px-4 py-6">{children}</main>
