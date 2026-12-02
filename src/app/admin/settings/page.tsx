@@ -4,7 +4,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 
 export default function AdminSettingsPage() {
   return (
@@ -16,15 +15,16 @@ export default function AdminSettingsPage() {
         </p>
       </div>
 
-      <Alert variant="info">
-        <AlertDescription>
+      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm text-blue-800">
+        <p className="font-medium">Configuration via environment variables</p>
+        <p className="text-blue-700 mt-1">
           Most settings are configured via environment variables in
           <code className="font-mono text-xs">.env.local</code> (Supabase keys,
           Gemini API key, contact email). These fields are read-only here and
           reflect the defaults; change <code className="font-mono text-xs">.env.local</code>
           and restart the dev server to apply new values.
-        </AlertDescription>
-      </Alert>
+        </p>
+      </div>
 
       <Separator />
 

@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Search, Eye, CheckCircle, XCircle, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { StatusFilter } from "@/components/ui/status-filter";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { ToastTrigger } from "@/components/ui/toast-trigger";
 import { formatDistanceToNow } from "date-fns";
 
 const PAGE_SIZE = 20;
@@ -37,7 +37,7 @@ export default async function AdminDraftsPage({
 }: {
   searchParams: Promise<{ page?: string; q?: string; status?: string; ok?: string }>;
 }) {
-  const { page, q, status, ok } = await searchParams;
+  const { page, q, status } = await searchParams;
   const pageNum = Math.max(1, parseInt(page ?? "1", 10));
   const from = (pageNum - 1) * PAGE_SIZE;
   const to = from + PAGE_SIZE - 1;
@@ -71,13 +71,7 @@ export default async function AdminDraftsPage({
 
   return (
     <div className="space-y-6">
-      {ok && (
-        <Alert variant="success">
-          <AlertDescription>
-            Summary {ok === "published" ? "published" : ok === "rejected" ? "rejected" : "unpublished"} successfully.
-          </AlertDescription>
-        </Alert>
-      )}
+      <ToastTrigger />
       <div className="flex items-center justify-between">
         <div>
           <h1 className="font-serif text-3xl font-bold">Drafts Review</h1>
