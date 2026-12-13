@@ -12,6 +12,7 @@ import { StatusFilter } from "@/components/ui/status-filter";
 import { ToastTrigger } from "@/components/ui/toast-trigger";
 import { AdminHeader } from "@/components/admin-header";
 import { formatDistanceToNow } from "date-fns";
+import { StatusBadge } from "@/components/ui/status-badge";
 
 const PAGE_SIZE = 20;
 
@@ -209,15 +210,6 @@ export default async function AdminDraftsPage({
   );
 }
 
-function StatusBadge({ status }: { status: string }) {
-  const variants: Record<string, "default" | "secondary" | "destructive" | "outline"> = {
-    draft: "secondary",
-    published: "default",
-    rejected: "destructive",
-    unpublished: "outline",
-  };
-  return <Badge variant={variants[status] || "secondary"}>{status}</Badge>;
-}
 
 function PublishAction({ draftId }: { draftId: number }) {
   return (

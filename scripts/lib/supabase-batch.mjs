@@ -73,6 +73,7 @@ export async function incrementUsage(provider, kind, calls = 1) {
   const { error } = await supabaseBatch.rpc("increment_usage", {
     p_provider: provider,
     p_kind: kind,
+    p_calls: calls,
   });
   if (error) console.warn("Usage log failed:", error.message);
 }
