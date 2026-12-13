@@ -41,7 +41,10 @@ export default function LoginPage({
         if (error) throw error;
         toast.success("Welcome back!");
         const { redirect } = await searchParams;
-        window.location.href = redirect || "/";
+        const destination = new URL(redirect || "/", window.location.origin);
+        window.location.assign(
+          destination.origin === window.location.origin ? destination.href : "/"
+        );
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Something went wrong");

@@ -11,8 +11,6 @@ export async function POST(
   }
 
   const { id } = await params;
-  const formData = await request.formData();
-  const reason = formData.get("reason") as string;
 
   const { error } = await supabaseAdmin
     .from("summaries")
@@ -21,14 +19,6 @@ export async function POST(
 
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });
-  }
-
-  // Optionally log the rejection reason
-  if (reason) {
-    await supabaseAdmin.from("reports").insert({
-      summary_id: Number(id),
-      reason: `Admin rejection: ${reason}`,
-    });
   }
 
   return NextResponse.redirect(

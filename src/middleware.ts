@@ -26,7 +26,8 @@ export async function middleware(request: NextRequest) {
   );
 
   // Refresh session if expired - required for Server Components
-  const { data: { user } } = await supabase.auth.getUser();
+  const { data: { user }, error } = await supabase.auth.getUser();
+  if (error) throw error;
 
   // Protect admin routes
   if (request.nextUrl.pathname.startsWith("/admin")) {
@@ -37,9 +38,7 @@ export async function middleware(request: NextRequest) {
       return NextResponse.redirect(url);
     }
 
-    // Check admin role from JWT claims (set in Supabase Dashboard)
-    const { data: { session } } = await supabase.auth.getSession();
-    const isAdmin = session?.user.app_metadata?.role === "admin";
+    const isAdmin = user.app_metadata?.role === "admin";
 
     if (!isAdmin) {
       return NextResponse.redirect(new URL("/", request.url));

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import { supabase } from "@/lib/supabase";
 import type { SummaryFull } from "@/lib/types";
 import CreditBox from "@/components/CreditBox";
@@ -7,15 +8,16 @@ import { Badge } from "@/components/ui/badge";
 
 export const revalidate = 3600;
 
-async function getSummary(slug: string) {
-  const { data } = await supabase
+const getSummary = cache(async (slug: string) => {
+  const { data, error } = await supabase
     .from("summaries")
-    .select("*, category:categories(name, slug)")
+    .select("id, slug, title, hook, body, key_points, image_url, image_credit, source_title, source_url, license, author, category:categories(name, slug)")
     .eq("slug", slug)
     .eq("status", "published")
     .maybeSingle<SummaryFull>();
+  if (error) throw error;
   return data;
-}
+});
 
 export async function generateMetadata({
   params,

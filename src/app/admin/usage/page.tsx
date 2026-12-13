@@ -132,32 +132,35 @@ export default async function AdminUsagePage() {
 
 async function getTodayUsage() {
   const today = format(new Date(), "yyyy-MM-dd");
-  const { data } = await supabaseAdmin
+  const { data, error } = await supabaseAdmin
     .from("usage_log")
     .select("*")
     .eq("day", today)
     .order("calls", { ascending: false });
+  if (error) throw error;
   return data ?? [];
 }
 
 async function getWeeklyUsage() {
   const weekAgo = format(new Date(Date.now() - 7 * 24 * 60 * 60 * 1000), "yyyy-MM-dd");
-  const { data } = await supabaseAdmin
+  const { data, error } = await supabaseAdmin
     .from("usage_log")
     .select("*")
     .gte("day", weekAgo)
     .order("day", { ascending: false })
     .order("calls", { ascending: false });
+  if (error) throw error;
   return data ?? [];
 }
 
 async function getDailyUsage(days: number) {
   const startDate = format(new Date(Date.now() - days * 24 * 60 * 60 * 1000), "yyyy-MM-dd");
-  const { data } = await supabaseAdmin
+  const { data, error } = await supabaseAdmin
     .from("usage_log")
     .select("*")
     .gte("day", startDate)
     .order("day", { ascending: false })
     .order("calls", { ascending: false });
+  if (error) throw error;
   return data ?? [];
 }

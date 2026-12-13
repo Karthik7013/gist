@@ -5,7 +5,7 @@ function trimSource(text) {
   const body = text.split(
     /\n==+ *(?:See also|References|External links|Notes|Further reading|Citations|Bibliography) *==+/i
   )[0];
-  return text.trim().split(/\s+/).filter(Boolean).slice(0, MAX_SOURCE_WORDS).join(" ");
+  return body.trim().split(/\s+/).filter(Boolean).slice(0, MAX_SOURCE_WORDS).join(" ");
 }
 
 export async function fetchWikipedia(title) {

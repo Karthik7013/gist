@@ -29,6 +29,7 @@ export function StatusFilter({ status }: { status?: string }) {
       <SelectContent>
         <SelectItem value="all">All Statuses</SelectItem>
         <SelectItem value="draft">Draft</SelectItem>
+        <SelectItem value="published">Published</SelectItem>
         <SelectItem value="rejected">Rejected</SelectItem>
         <SelectItem value="unpublished">Unpublished</SelectItem>
       </SelectContent>
