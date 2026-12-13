@@ -6,6 +6,10 @@ on:
     - cron: "0 6 * * *"
   workflow_dispatch:  # Allow manual trigger
 
+concurrency:
+  group: daily-batch
+  cancel-in-progress: false
+
 jobs:
   batch:
     name: Process Requested Topics

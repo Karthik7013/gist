@@ -30,7 +30,8 @@ export default async function SearchPage({
   if (results.length === 0) {
     // No match: queue the term so the next daily batch can generate it.
     // TODO: live generation with daily caps (see README roadmap).
-    await supabase.rpc("request_topic", { p_term: query });
+    const { error: requestError } = await supabase.rpc("request_topic", { p_term: query });
+    if (requestError) throw requestError;
     return (
       <div>
         <h1 className="font-serif text-2xl font-bold">No summary for &ldquo;{query}&rdquo; yet</h1>

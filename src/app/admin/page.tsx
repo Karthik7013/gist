@@ -1,7 +1,7 @@
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
-import { TrendingUp, FileText, Users, Clock, Play } from "lucide-react";
+import { TrendingUp, FileText, Users, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AdminHeader } from "@/components/admin-header";
 import { StatusBadge } from "@/components/ui/status-badge";
@@ -162,26 +162,27 @@ export default async function AdminDashboard() {
 }
 
 async function getStatusCounts() {
-  const { data } = await supabaseAdmin
-    .from("summaries")
-    .select("status");
-
-  const counts = { draft: 0, published: 0, rejected: 0, unpublished: 0 };
-  data?.forEach((row) => {
-    if (counts[row.status as keyof typeof counts] !== undefined) {
-      counts[row.status as keyof typeof counts]++;
-    }
-  });
-  return counts;
+  const [draft, published, rejected, unpublished] = await Promise.all(
+    ["draft", "published", "rejected", "unpublished"].map(async (status) => {
+      const { count, error } = await supabaseAdmin
+        .from("summaries")
+        .select("id", { count: "exact", head: true })
+        .eq("status", status);
+      if (error) throw error;
+      return count ?? 0;
+    })
+  );
+  return { draft, published, rejected, unpublished };
 }
 
 async function getRecentDrafts() {
-  const { data } = await supabaseAdmin
+  const { data, error } = await supabaseAdmin
     .from("summaries")
     .select("id, title, source_title, status, created_at")
     .neq("status", "published")
     .order("created_at", { ascending: false })
     .limit(5);
+  if (error) throw error;
   return data ?? [];
 }
 

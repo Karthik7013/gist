@@ -250,9 +250,7 @@ create policy "own likes" on public.likes
 create policy "own reading events" on public.reading_events
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
--- Anyone (including guests) can file a report, nobody can read them from the client
-create policy "anyone can report" on public.reports
-  for insert with check (true);
+
 
 -- requested_topics and usage_log: no policies, so only the service role (your server) can access them.
 -- The batch job and admin page must use the service role key, kept server-side only.

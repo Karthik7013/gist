@@ -11,6 +11,7 @@ Short, source-grounded summaries of topics and facts for curious people who don'
 ## Setup
 
 1. Create a free Supabase project and run `supabase/schema.sql` in the SQL Editor.
+   For an existing project, also apply pending SQL files in `supabase/migrations/`.
 2. Copy `.env.example` to `.env.local` and fill in the values.
 3. Install and run:
 

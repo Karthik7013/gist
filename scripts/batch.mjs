@@ -12,22 +12,41 @@
  * Env: GEMINI_API_KEY, CONTACT_EMAIL, NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
  */
 
-import { fetchWikipedia } from "./lib/wikipedia.mjs";
-import { summarize, verify, getApiCalls } from "./lib/gemini.mjs";
-import { runChecks, decideStatus } from "./lib/checks.mjs";
-import {
-  supabaseBatch,
-  getPendingTopics,
-  markTopicProcessed,
-  markTopicError,
-  insertDraft,
-  incrementUsage,
-  getCategoryId,
-  getSourceId,
-} from "./lib/supabase-batch.mjs";
-
 const MAX_TOPICS_PER_RUN = 10;
 const DELAY_MS = Number(process.env.DELAY_MS || 6000);
+
+const required = [
+  "GEMINI_API_KEY",
+  "CONTACT_EMAIL",
+  "NEXT_PUBLIC_SUPABASE_URL",
+  "SUPABASE_SERVICE_ROLE_KEY",
+];
+for (const key of required) {
+  if (!process.env[key]) {
+    console.error(`❌ Missing required env: ${key}`);
+    process.exit(1);
+  }
+}
+
+const [
+  { fetchWikipedia },
+  { summarize, verify, getApiCalls },
+  { runChecks, decideStatus },
+  {
+    getPendingTopics,
+    markTopicProcessed,
+    markTopicError,
+    insertDraft,
+    incrementUsage,
+    getCategoryId,
+    getSourceId,
+  },
+] = await Promise.all([
+  import("./lib/wikipedia.mjs"),
+  import("./lib/gemini.mjs"),
+  import("./lib/checks.mjs"),
+  import("./lib/supabase-batch.mjs"),
+]);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -47,15 +66,6 @@ async function main() {
   console.log(`Max topics: ${MAX_TOPICS_PER_RUN}`);
   console.log(`Delay: ${DELAY_MS}ms\n`);
 
-  // Verify required env vars
-  const required = ["GEMINI_API_KEY", "CONTACT_EMAIL", "NEXT_PUBLIC_SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"];
-  for (const key of required) {
-    if (!process.env[key]) {
-      console.error(`❌ Missing required env: ${key}`);
-      process.exit(1);
-    }
-  }
-
   // Pre-fetch category and source IDs
   const categoryMap = {};
   for (const slug of ["science", "health", "life", "history", "nature", "space", "technology"]) {
@@ -74,9 +84,10 @@ async function main() {
   let processed = 0;
   let passed = 0;
   let rejected = 0;
+  let needsReview = 0;
   let errors = 0;
 
-  for (const topic of topics) {
+  for (const [index, topic] of topics.entries()) {
     console.log(`\n📝 Processing: "${topic.term}" (requested ${topic.request_count}x)`);
     const apiCallsBeforeTopic = getApiCalls();
 
@@ -126,7 +137,7 @@ async function main() {
         author: null,
         image_url: article.image_url,
         image_credit: article.image_credit,
-        status: status === "PASS" ? "draft" : "rejected",
+        status: status === "REJECTED" ? "rejected" : "draft",
       });
 
       console.log(`  ✅ Inserted draft #${draft.id} (${status})`);
@@ -135,7 +146,8 @@ async function main() {
       await markTopicProcessed(topic.term);
 
       if (status === "PASS") passed++;
-      else rejected++;
+      else if (status === "REJECTED") rejected++;
+      else needsReview++;
       processed++;
 
     } catch (err) {
@@ -151,7 +163,7 @@ async function main() {
     }
 
     // Rate limit between topics
-    if (processed < topics.length) {
+    if (index < topics.length - 1) {
       await sleep(DELAY_MS);
     }
   }
@@ -159,6 +171,7 @@ async function main() {
   console.log("\n📈 Batch Complete");
   console.log(`   Processed: ${processed}`);
   console.log(`   Passed:    ${passed}`);
+  console.log(`   Needs review: ${needsReview}`);
   console.log(`   Rejected:  ${rejected}`);
   console.log(`   Errors:    ${errors}`);
   console.log(`   API calls: ${getApiCalls()}`);

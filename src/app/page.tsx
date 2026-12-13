@@ -17,7 +17,8 @@ export default async function Home({
   searchParams: Promise<{ page?: string }>;
 }) {
   const { page } = await searchParams;
-  const pageNum = Math.max(1, parseInt(page ?? "1", 10));
+  const parsedPage = Number(page);
+  const pageNum = Number.isSafeInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
   const from = (pageNum - 1) * PAGE_SIZE;
   const to = from + PAGE_SIZE - 1;
 

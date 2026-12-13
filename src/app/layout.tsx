@@ -25,7 +25,8 @@ export default async function RootLayout({
   let user;
   try {
     user = await getUser();
-  } catch {
+  } catch (error) {
+    console.error("Could not load user session:", error);
     user = undefined;
   }
 

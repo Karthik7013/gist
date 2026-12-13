@@ -40,7 +40,8 @@ export default async function AdminDraftsPage({
   searchParams: Promise<{ page?: string; q?: string; status?: string; ok?: string }>;
 }) {
   const { page, q, status } = await searchParams;
-  const pageNum = Math.max(1, parseInt(page ?? "1", 10));
+  const parsedPage = Number(page);
+  const pageNum = Number.isSafeInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
   const from = (pageNum - 1) * PAGE_SIZE;
   const to = from + PAGE_SIZE - 1;
 
@@ -233,16 +234,11 @@ function RejectAction({ draftId }: { draftId: number }) {
         <AlertDialogHeader>
           <AlertDialogTitle>Reject summary?</AlertDialogTitle>
           <AlertDialogDescription>
-            This will mark the summary as rejected. You can add a reason (optional).
+            This will mark the summary as rejected.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <form action={`/api/admin/reject/${draftId}`} method="POST">
           <div className="space-y-4">
-            <textarea
-              name="reason"
-              placeholder="Reason for rejection (optional)"
-              className="border rounded-md p-3 text-sm w-full min-h-[80px] resize-none"
-            />
             <div className="flex justify-end gap-2">
               <AlertDialogCancel>Cancel</AlertDialogCancel>
               <AlertDialogAction type="submit">Reject</AlertDialogAction>
