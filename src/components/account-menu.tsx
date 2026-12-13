@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import {
   DropdownMenu,
@@ -9,7 +10,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { User, LogOut, Settings } from "lucide-react";
+import { User, LogOut, Settings, Loader2 } from "lucide-react";
 import { signOut } from "@/lib/sign-out";
 
 interface AccountMenuProps {
@@ -18,6 +19,8 @@ interface AccountMenuProps {
 }
 
 export function AccountMenu({ user, isAdmin }: AccountMenuProps) {
+  const [signingOut, setSigningOut] = useState(false);
+
   if (!user) return null;
 
   return (
@@ -46,9 +49,20 @@ export function AccountMenu({ user, isAdmin }: AccountMenuProps) {
             <DropdownMenuSeparator />
           </>
         )}
-        <DropdownMenuItem onClick={signOut}>
-          <LogOut className="mr-2 h-4 w-4" />
-          Sign out
+        <DropdownMenuItem
+          disabled={signingOut}
+          onSelect={(event) => {
+            event.preventDefault();
+            setSigningOut(true);
+            void signOut();
+          }}
+        >
+          {signingOut ? (
+            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+          ) : (
+            <LogOut className="mr-2 h-4 w-4" />
+          )}
+          {signingOut ? "Signing out..." : "Sign out"}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

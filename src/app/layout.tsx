@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Inter, Source_Serif_4 } from "next/font/google";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "sonner";
 import { getUser } from "@/lib/auth";
 import { AccountMenu } from "@/components/account-menu";
+import { SearchForm } from "@/components/search-form";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -40,15 +39,7 @@ export default async function RootLayout({
                 <Link href="/" className="flex-shrink-0 font-serif text-2xl font-bold text-primary">
                   Gist
                 </Link>
-                <form action="/search" className="flex-1 min-w-0">
-                  <Input
-                    name="q"
-                    type="search"
-                    placeholder="Search any topic"
-                    aria-label="Search"
-                    className="w-full"
-                  />
-                </form>
+                <SearchForm />
                 <div className="flex items-center gap-2 flex-shrink-0">
                   {user ? (
                     <AccountMenu

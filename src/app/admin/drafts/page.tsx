@@ -3,7 +3,7 @@ import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@
 import { Pagination, PaginationContent, PaginationItem, PaginationPrevious, PaginationNext } from "@/components/ui/pagination";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog";
+import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel } from "@/components/ui/alert-dialog";
 import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Search, Eye, CheckCircle, XCircle, Loader2 } from "lucide-react";
@@ -13,6 +13,7 @@ import { ToastTrigger } from "@/components/ui/toast-trigger";
 import { AdminHeader } from "@/components/admin-header";
 import { formatDistanceToNow } from "date-fns";
 import { StatusBadge } from "@/components/ui/status-badge";
+import { PendingSubmitButton } from "@/components/pending-submit-button";
 
 const PAGE_SIZE = 20;
 
@@ -215,9 +216,17 @@ export default async function AdminDraftsPage({
 function PublishAction({ draftId }: { draftId: number }) {
   return (
     <form action={`/api/admin/publish/${draftId}`} method="POST">
-      <Button type="submit" size="icon" variant="ghost" className="text-green-600 hover:text-green-700" title="Publish">
+      <PendingSubmitButton
+        size="icon"
+        variant="ghost"
+        className="text-green-600 hover:text-green-700"
+        title="Publish"
+        aria-label="Publish"
+        loadingText="Publishing"
+        iconOnly
+      >
         <CheckCircle className="h-4 w-4" />
-      </Button>
+      </PendingSubmitButton>
     </form>
   );
 }
@@ -241,7 +250,7 @@ function RejectAction({ draftId }: { draftId: number }) {
           <div className="space-y-4">
             <div className="flex justify-end gap-2">
               <AlertDialogCancel>Cancel</AlertDialogCancel>
-              <AlertDialogAction type="submit">Reject</AlertDialogAction>
+              <PendingSubmitButton loadingText="Rejecting...">Reject</PendingSubmitButton>
             </div>
           </div>
         </form>
@@ -268,7 +277,7 @@ function UnpublishAction({ draftId }: { draftId: number }) {
         <form action={`/api/admin/unpublish/${draftId}`} method="POST">
           <div className="flex justify-end gap-2">
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction type="submit">Unpublish</AlertDialogAction>
+            <PendingSubmitButton loadingText="Unpublishing...">Unpublish</PendingSubmitButton>
           </div>
         </form>
       </AlertDialogContent>
