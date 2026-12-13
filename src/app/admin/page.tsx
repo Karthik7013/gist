@@ -58,9 +58,9 @@ export default async function AdminDashboard() {
             </CardDescription>
           </CardHeader>
           <CardFooter className="pt-6">
-            <Link href="/admin/drafts?status=draft">
-              <Button size="sm">View drafts</Button>
-            </Link>
+            <Button asChild size="sm">
+              <Link href="/admin/drafts?status=draft">View drafts</Link>
+            </Button>
           </CardFooter>
         </Card>
 
@@ -72,9 +72,9 @@ export default async function AdminDashboard() {
             </CardDescription>
           </CardHeader>
           <CardFooter className="pt-6">
-            <Link href="/admin/usage">
-              <Button size="sm">View usage</Button>
-            </Link>
+            <Button asChild size="sm">
+              <Link href="/admin/usage">View usage</Link>
+            </Button>
           </CardFooter>
         </Card>
 
