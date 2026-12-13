@@ -190,13 +190,17 @@ begin
         last_requested_at = now();
 end $$;
 
--- Count one AI call (server only)
-create or replace function public.increment_usage(p_provider text, p_kind text) returns int
+-- Count AI calls (server only)
+create or replace function public.increment_usage(p_provider text, p_kind text, p_calls int default 1) returns int
 language plpgsql security definer set search_path = public as $$
 declare total int;
 begin
-  insert into usage_log (day, provider, kind, calls) values (current_date, p_provider, p_kind, 1)
-  on conflict (day, provider, kind) do update set calls = usage_log.calls + 1;
+  if p_calls <= 0 then
+    raise exception 'p_calls must be positive';
+  end if;
+
+  insert into usage_log (day, provider, kind, calls) values (current_date, p_provider, p_kind, p_calls)
+  on conflict (day, provider, kind) do update set calls = usage_log.calls + p_calls;
   select coalesce(sum(calls), 0) into total from usage_log where day = current_date and provider = p_provider;
   return total;
 end $$;
@@ -205,7 +209,8 @@ end $$;
 --  * increment_usage is server-only (service role)
 --  * trigger functions must not be callable through the API
 --  * request_topic is intentionally public so guests can queue unanswered searches
-revoke execute on function public.increment_usage(text, text) from public, anon, authenticated;
+drop function if exists public.increment_usage(text, text);
+revoke execute on function public.increment_usage(text, text, int) from public, anon, authenticated;
 revoke execute on function public.auto_unpublish_reported()   from public, anon, authenticated;
 revoke execute on function public.sync_like_count()           from public, anon, authenticated;
 grant  execute on function public.request_topic(text) to anon, authenticated;

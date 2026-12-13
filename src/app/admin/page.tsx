@@ -1,10 +1,10 @@
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { TrendingUp, FileText, Users, Clock, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AdminHeader } from "@/components/admin-header";
+import { StatusBadge } from "@/components/ui/status-badge";
 
 export default async function AdminDashboard() {
   const [statusCounts, recentDrafts] = await Promise.all([
@@ -121,9 +121,7 @@ export default async function AdminDashboard() {
                         {draft.source_title}
                       </p>
                     </div>
-                    <Badge variant={getStatusVariant(draft.status)}>
-                      {draft.status}
-                    </Badge>
+                    <StatusBadge status={draft.status} />
                   </Link>
                 ))}
               </div>
@@ -187,15 +185,6 @@ async function getRecentDrafts() {
   return data ?? [];
 }
 
-function getStatusVariant(status: string) {
-  const variants: Record<string, "default" | "secondary" | "destructive" | "outline"> = {
-    draft: "secondary",
-    published: "default",
-    rejected: "destructive",
-    unpublished: "outline",
-  };
-  return variants[status] || "secondary";
-}
 
 function StatCard({
   title,

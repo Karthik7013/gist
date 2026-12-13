@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { User, LogOut, Settings } from "lucide-react";
+import { signOut } from "@/lib/sign-out";
 
 interface AccountMenuProps {
   user: { name?: string | null; email?: string | null } | null;
@@ -18,11 +19,6 @@ interface AccountMenuProps {
 
 export function AccountMenu({ user, isAdmin }: AccountMenuProps) {
   if (!user) return null;
-
-  const handleSignOut = async () => {
-    await fetch("/api/auth/logout", { method: "POST" });
-    window.location.href = "/login";
-  };
 
   return (
     <DropdownMenu>
@@ -50,7 +46,7 @@ export function AccountMenu({ user, isAdmin }: AccountMenuProps) {
             <DropdownMenuSeparator />
           </>
         )}
-        <DropdownMenuItem onClick={handleSignOut}>
+        <DropdownMenuItem onClick={signOut}>
           <LogOut className="mr-2 h-4 w-4" />
           Sign out
         </DropdownMenuItem>
