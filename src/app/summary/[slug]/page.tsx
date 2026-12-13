@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import Image from "next/image";
 import { supabase } from "@/lib/supabase";
 import type { SummaryFull } from "@/lib/types";
 import CreditBox from "@/components/CreditBox";
@@ -45,8 +46,15 @@ export default async function SummaryPage({ params }: { params: Promise<{ slug: 
 
       {s.image_url && (
         <figure className="mt-6">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={s.image_url} alt={s.title} className="w-full rounded-lg" />
+          <div className="relative aspect-video overflow-hidden rounded-lg">
+            <Image
+              src={s.image_url}
+              alt={s.title}
+              fill
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="object-cover"
+            />
+          </div>
           {s.image_credit && (
             <figcaption className="mt-1 text-xs text-muted-foreground">{s.image_credit}</figcaption>
           )}

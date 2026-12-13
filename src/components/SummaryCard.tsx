@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Summary } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -8,8 +9,15 @@ export default function SummaryCard({ summary }: { summary: Summary }) {
     <Link href={`/summary/${summary.slug}`} className="group block">
       <Card className="h-full gap-3 overflow-hidden py-5 transition-colors group-hover:border-primary">
         {summary.image_url && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={summary.image_url} alt="" className="-mt-5 h-40 w-full object-cover" />
+          <div className="-mt-5 relative h-40 w-full">
+            <Image
+              src={summary.image_url}
+              alt=""
+              fill
+              sizes="(min-width: 640px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </div>
         )}
         <CardHeader>
           {summary.category && <Badge variant="secondary">{summary.category.name}</Badge>}

@@ -53,12 +53,12 @@ export default async function Home({
                 Run the batch job to generate summaries from requested topics.
               </p>
             </div>
-            <Link href="/admin/drafts" className="inline-flex items-center gap-2">
-              <Button variant="outline">
+            <Button asChild variant="outline">
+              <Link href="/admin/drafts">
                 <RefreshCw className="mr-2 h-4 w-4" />
                 View Admin Drafts
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </CardContent>
         </Card>
       ) : (
@@ -70,11 +70,11 @@ export default async function Home({
           </div>
           {hasMore && (
             <div className="mt-8 text-center">
-              <Link href={`/?page=${nextPage}`}>
-                <Button variant="outline" size="lg">
+              <Button asChild variant="outline" size="lg">
+                <Link href={`/?page=${nextPage}`}>
                   Load more
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </div>
           )}
         </>
