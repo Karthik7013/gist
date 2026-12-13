@@ -29,3 +29,4 @@ begin
 end $$;
 
 revoke execute on function public.increment_usage(text, text, int) from public, anon, authenticated;
+grant execute on function public.increment_usage(text, text, int) to service_role;

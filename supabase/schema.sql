@@ -211,6 +211,7 @@ end $$;
 --  * request_topic is intentionally public so guests can queue unanswered searches
 drop function if exists public.increment_usage(text, text);
 revoke execute on function public.increment_usage(text, text, int) from public, anon, authenticated;
+grant execute on function public.increment_usage(text, text, int) to service_role;
 revoke execute on function public.auto_unpublish_reported()   from public, anon, authenticated;
 revoke execute on function public.sync_like_count()           from public, anon, authenticated;
 grant  execute on function public.request_topic(text) to anon, authenticated;
