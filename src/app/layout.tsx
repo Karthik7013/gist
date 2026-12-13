@@ -4,8 +4,7 @@ import { Inter, Source_Serif_4 } from "next/font/google";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "sonner";
 import { getUser } from "@/lib/auth";
-import { AccountMenu } from "@/components/account-menu";
-import { SearchForm } from "@/components/search-form";
+import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -33,34 +32,13 @@ export default async function RootLayout({
     <html lang="en" className={`${inter.variable} ${serif.variable}`}>
       <body className="min-h-screen antialiased">
         <TooltipProvider>
-          <header className="border-b">
-            <div className="mx-auto max-w-3xl px-4 py-3">
-              <div className="flex items-center gap-3">
-                <Link href="/" className="flex-shrink-0 font-serif text-2xl font-bold text-primary">
-                  Gist
-                </Link>
-                <SearchForm />
-                <div className="flex items-center gap-2 flex-shrink-0">
-                  {user ? (
-                    <AccountMenu
-                      user={{
-                        email: user.email,
-                        name: user.user_metadata?.full_name,
-                      }}
-                      isAdmin={user.app_metadata?.role === "admin"}
-                    />
-                  ) : (
-                    <Link
-                      href="/login"
-                      className="text-sm text-muted-foreground hover:underline"
-                    >
-                      Sign in
-                    </Link>
-                  )}
-                </div>
-              </div>
-            </div>
-          </header>
+          <SiteHeader
+            user={user ? {
+              email: user.email,
+              name: user.user_metadata?.full_name,
+            } : undefined}
+            isAdmin={user?.app_metadata?.role === "admin"}
+          />
           <main className="mx-auto max-w-3xl px-4 py-6">{children}</main>
           <footer className="mx-auto max-w-3xl px-4 py-8 text-xs text-muted-foreground">
             Summaries are AI-generated from open sources. Changes were made.{" "}
