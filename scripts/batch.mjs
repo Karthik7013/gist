@@ -78,6 +78,7 @@ async function main() {
 
   for (const topic of topics) {
     console.log(`\n📝 Processing: "${topic.term}" (requested ${topic.request_count}x)`);
+    const apiCallsBeforeTopic = getApiCalls();
 
     try {
       // 1. Fetch Wikipedia article
@@ -133,9 +134,6 @@ async function main() {
       // 8. Mark topic processed
       await markTopicProcessed(topic.term);
 
-      // 9. Log usage (3 calls per topic: summarize + verify + maybe retry)
-      await incrementUsage("gemini", "batch", 3);
-
       if (status === "PASS") passed++;
       else rejected++;
       processed++;
@@ -144,6 +142,12 @@ async function main() {
       console.error(`  ❌ Error: ${err.message}`);
       await markTopicError(topic.term, err.message);
       errors++;
+    }
+
+    // Log actual API calls for this topic, including calls from failed attempts
+    const apiCallsForTopic = getApiCalls() - apiCallsBeforeTopic;
+    if (apiCallsForTopic > 0) {
+      await incrementUsage("gemini", "batch", apiCallsForTopic);
     }
 
     // Rate limit between topics
